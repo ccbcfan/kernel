@@ -1,1 +1,7 @@
 
+From: ...
+Subject: [PATCH] md: Fix forward incompatibility from configurable logical block size
+...
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ ... @@
