@@ -244,7 +244,9 @@ jobs:
           delete_source: true
           docker_hostpath: /builder
           docker_image: ophub/armbian-${{ inputs.docker_image }}:arm64
-
+          kernel_patch: kernel-patch/linux-6.18.y
+          auto_patch: true
+          
       - name: Upload Kernel to Release
         uses: ophub/upload-to-releases@main
         if: ${{ env.PACKAGED_STATUS == 'success' && !cancelled() }}
