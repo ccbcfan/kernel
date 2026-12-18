@@ -1,18 +1,18 @@
 diff --git a/drivers/md/md.c b/drivers/md/md.c
+index c54f5f34b..e1c1f4457 100644
 --- a/drivers/md/md.c
 +++ b/drivers/md/md.c
-@@ -1870,12 +1870,12 @@ static int super_1_load(struct md_rdev *rdev, struct md_rdev *refdev, int minor_version)
- 	if (le64_to_cpu(sb->data_size) < 10) {
- 		pr_warn("md: data_size too small on %pg\n",
- 			rdev->bdev);
+@@ -1873,10 +1873,9 @@ static int super_1_load(struct md_rdev *rdev, struct md_rdev *refdev, int minor_
  		return -EINVAL;
  	}
  	if (sb->pad0 ||
 -	    sb->pad3[0] ||
 -	    memcmp(sb->pad3, sb->pad3+1, sizeof(sb->pad3) - sizeof(sb->pad3[1])))
-+	    sb->pad3[0])
- 		/* Some padding is non-zero, might be a new feature */
- 		return -EINVAL;
-+	/* Relax pad3 check: fnOS writes non-zero values in pad3 */
+-		/* Some padding is non-zero, might be a new feature */
+-		return -EINVAL;
++    sb->pad3[0])
++	/* Some padding is non-zero, might be a new feature */
++	return -EINVAL;
  
  	rdev->preferred_minor = 0xffff;
+ 	rdev->data_offset = le64_to_cpu(sb->data_offset);
