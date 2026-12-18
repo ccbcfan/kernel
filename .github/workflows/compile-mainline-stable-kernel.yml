@@ -207,10 +207,10 @@ jobs:
             kernel-stable-${{ inputs.kernel_toolchain }}-${{ matrix.kernel_version }}-
 
       - name: Debug patches
-        run: |
-             find . -name "*.patch" -print
-             ls -la kernel-patch/linux-6.18.y/ 2>&1 || true
-     
+         run: |
+          find . -name "*.patch" -print
+          ls -la kernel-patch/linux-6.18.y/ 2>&1 || true
+ 
       - name: Compile the kernel [ ${{ matrix.kernel_version }} ]
         uses: ophub/amlogic-s9xxx-armbian@main
         if: ${{ steps.disk.outputs.status == 'success' && !cancelled() }}
